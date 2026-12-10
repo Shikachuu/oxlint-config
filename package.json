@@ -1,0 +1,17 @@
+{
+  "name": "oxlint-config-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "pnpm -r lint && oxfmt",
+    "check": "oxfmt --check && pnpm -r check",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build"
+  },
+  "devDependencies": {
+    "oxfmt": "catalog:"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

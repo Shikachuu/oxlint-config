@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tgz
+mise.local.toml
+mise.*.local.toml
+mise.local.lock
+.env
