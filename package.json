@@ -6,9 +6,12 @@
     "lint": "pnpm -r lint && oxfmt",
     "check": "oxfmt --check && pnpm -r check",
     "test": "pnpm -r test",
-    "build": "pnpm -r build"
+    "build": "pnpm -r build",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "catalog:",
+    "@shikachuu/oxlint-config": "workspace:*",
     "oxfmt": "catalog:"
   },
   "engines": {

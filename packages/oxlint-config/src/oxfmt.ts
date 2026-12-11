@@ -1,0 +1,23 @@
+import type { OxfmtConfig } from "oxfmt"
+
+import { ignorePatterns } from "./ignore-patterns.ts"
+
+export const formatter = {
+  printWidth: 120,
+  tabWidth: 2,
+  useTabs: false,
+  endOfLine: "lf",
+  bracketSpacing: true,
+  singleQuote: false,
+  semi: false,
+  trailingComma: "all",
+  sortImports: {
+    groups: ["builtin", "external", ["internal", "subpath"], ["parent", "sibling", "index"], "unknown"],
+    newlinesBetween: false,
+    partitionByNewline: true,
+  },
+  sortTailwindcss: {
+    functions: ["clsx", "cn", "cva", "tw", "twMerge"],
+  },
+  ignorePatterns,
+} satisfies OxfmtConfig

@@ -1,0 +1,16 @@
+{
+  "name": "@fixtures/core",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "oxlint --type-aware --deny-warnings --fix --ignore-pattern 'invalid/**' && tsc",
+    "check": "oxlint --type-aware --deny-warnings --ignore-pattern 'invalid/**' && tsc"
+  },
+  "devDependencies": {
+    "@shikachuu/oxlint-config": "workspace:*",
+    "@types/node": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

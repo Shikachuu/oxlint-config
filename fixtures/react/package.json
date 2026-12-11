@@ -1,0 +1,18 @@
+{
+  "name": "@fixtures/react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "oxlint --type-aware --deny-warnings --fix --ignore-pattern 'invalid/**' && tsc",
+    "check": "oxlint --type-aware --deny-warnings --ignore-pattern 'invalid/**' && tsc"
+  },
+  "devDependencies": {
+    "@shikachuu/oxlint-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:"
+  }
+}
