@@ -39,7 +39,7 @@ hono adds to core:
 - A ban on `react` and `react-dom` imports.
 - `export default` allowed only in worker entry files.
 - `opinionated/hono-require-validator` reports `<x>.req.json()`, `text()`, `formData()`, `parseBody()`, `arrayBuffer()`, `blob()`, `query()` and `queries()`. Route params and headers can be read directly.
-- `opinionated/hono-no-env-outside-module` reports `<x>.env` outside the env module (default `**/env.ts`).
+- `opinionated/hono-no-env-outside-module` reports `c.env`, `ctx.env` and `context.env` outside the env module (`**/env.ts`), which may also read `process.env`.
 
 hono-jsx adds to hono:
 
@@ -53,11 +53,11 @@ react adds to core:
 
 react-native builds on react:
 
-- Removes `jsx-a11y` and the DOM-only rules.
+- Removes `jsx-a11y`, the React DOM rules and the class-component rules.
 - `@react-native/eslint-plugin`: `no-deep-imports`, `platform-colors`.
 - `eslint-plugin-expo`: `no-dynamic-env-var`, `no-env-var-destructuring`, `use-dom-exports`.
 - `opinionated/rn-no-inline-styles`, `rn-no-unused-styles`, `rn-no-color-literals`, ported from `eslint-plugin-react-native`.
-- Expo Router files in `src/app/**` may default export. `__DEV__` is a known global.
+- Expo Router files in `app/**` and `src/app/**` may default export and export `unstable_settings` and `generateStaticParams`. `__DEV__` is a known global.
 
 playwright is an overlay for any preset. It applies she-works-in-flow's `eslint-plugin-playwright` rule list to `e2e/**/*.ts` by default.
 
@@ -77,13 +77,13 @@ fixtures/<preset>/        private workspaces that lint valid/ and invalid/ sampl
 - `pnpm lint` runs `oxlint --fix` and `tsc` in each workspace, then `oxfmt` on the repo.
 - `pnpm check` runs `oxfmt --check`, then `oxlint` and `tsc` in each workspace. It writes nothing.
 - `pnpm test` runs RuleTester tests for each custom rule, the fixture tests and the `--print-config` snapshots.
-- `pnpm build` compiles to `dist`, packs the tarball, installs it in a temp directory and loads every preset.
+- `pnpm build` compiles to `dist`, packs the tarball, installs it in a temp directory and lints a bad file with every preset.
 - CI runs `pnpm check && pnpm test && pnpm build`.
 
 ## Tests
 
 - Each fixture's `valid/` must lint clean.
-- Each file in `invalid/` declares the rule IDs it must trigger, and the test fails on any other rule.
+- Each file in `invalid/` is named `<plugin>__<rule>` and must trigger that rule. Other rules may fire too; the config snapshots catch drift.
 - A core fixture fails if any `react/*` or `jsx-a11y/*` rule is active.
 - `--print-config` snapshots make every upstream bump a reviewable diff.
 - A configured rule or plugin name that does not exist fails the test run.
