@@ -1,6 +1,12 @@
 # @shikachuu/oxlint-config
 
-Strict oxlint and oxfmt presets for core TypeScript, Hono, hono/jsx, React, React Native and Playwright. [packages/oxlint-config](packages/oxlint-config/README.md) documents the presets and rules, and [PLAN.md](PLAN.md) records the design decisions.
+Strict oxlint and oxfmt presets for core TypeScript, Hono, hono/jsx, React, React Native and Playwright.
+
+The repository layout is a monorepo for future packages and proper e2e test support.
+
+## Presets
+
+For a more detailed documentation visit: [packages/oxlint-config](packages/oxlint-config/README.md)
 
 ## Development
 
@@ -27,6 +33,5 @@ pnpm install
 - Fixture dependencies use exact versions because they install outside the workspace. A test fails when they differ from the catalog in `pnpm-workspace.yaml`.
 - `e2e/tests/__snapshots__` holds the resolved config of every preset fixture. An upstream bump shows up as a diff there. Run `pnpm --filter @shikachuu/oxlint-config-e2e exec vitest run -u` to accept it.
 
-## Releases
-
-Add a changeset with `pnpm changeset` in every PR that changes a preset or rule. A change that can make a passing lint fail is a `major` changeset. On `main`, the release workflow opens a version PR and publishes to npm through trusted publishing once that PR merges. npm only lets you add a trusted publisher to a package that already exists, so publish the first version by hand with `pnpm release` after `npm login`. Then add `Shikachuu/oxlint-config` with `release.yml` as the trusted publisher on npmjs.com.
+Add a changeset with `pnpm changeset` in every PR that changes a preset or rule.
+A change that can make a passing lint fail is a `major` changeset. On `main`, the release workflow opens a version PR and publishes to npm through trusted publishing once that PR merges.
