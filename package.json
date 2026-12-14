@@ -7,6 +7,7 @@
     "check": "oxfmt --check && pnpm -r check",
     "test": "pnpm -r test",
     "build": "pnpm -r build",
+    "generate:docs": "pnpm -r generate:docs",
     "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
