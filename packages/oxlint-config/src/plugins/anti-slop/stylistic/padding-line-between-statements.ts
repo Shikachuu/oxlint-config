@@ -23,6 +23,7 @@ type MatchState = {
   readonly options: RuleOptions
   readonly selectorMatchedNodes: ReadonlyMap<string, ReadonlySet<ESTree.Node>>
   readonly sourceCode: SourceCode
+  readonly blockEnds: ReadonlySet<number>
 }
 
 const LT = `[${Array.from(LINEBREAKS).join("")}]`
@@ -237,7 +238,7 @@ const matchStatement = (state: MatchState, node: ESTree.Node, type: StatementOpt
       throw new Error(`Padding rule invariant: unsupported statement type ${type}`)
     }
 
-    return statementType.test(innerStatementNode, state.sourceCode)
+    return statementType.test(innerStatementNode, state.sourceCode, state.blockEnds)
   }
 
   if (state.selectorMatchedNodes.get(type.selector)?.has(innerStatementNode) !== true) {
@@ -312,7 +313,8 @@ export const createPaddingLineRule = (options: RuleOptions): CreateRule => {
     create(context) {
       const selectors = options.flatMap((entry) => [...selectorsOf(entry.prev), ...selectorsOf(entry.next)])
       const selectorMatchedNodes = new Map(selectors.map((selector) => [selector, new Set<ESTree.Node>()]))
-      const state: MatchState = { options, selectorMatchedNodes, sourceCode: context.sourceCode }
+      const blockEnds = new Set<number>()
+      const state: MatchState = { options, selectorMatchedNodes, sourceCode: context.sourceCode, blockEnds }
       const pendingPairs: Array<{ prevNode: ESTree.Node; nextNode: ESTree.Node }> = []
       const scopes: Array<{ prevNode: ESTree.Node | null }> = []
 
@@ -336,6 +338,11 @@ export const createPaddingLineRule = (options: RuleOptions): CreateRule => {
         }
 
         scope.prevNode = node
+      }
+
+      const enterBlockScope = (node: ESTree.Node): void => {
+        blockEnds.add(node.range[1])
+        enterScope()
       }
 
       const verifyThenEnterScope = (node: ESTree.Node): void => {
@@ -362,9 +369,9 @@ export const createPaddingLineRule = (options: RuleOptions): CreateRule => {
 
           exitScope()
         },
-        BlockStatement: enterScope,
+        BlockStatement: enterBlockScope,
         "BlockStatement:exit": exitScope,
-        SwitchStatement: enterScope,
+        SwitchStatement: enterBlockScope,
         "SwitchStatement:exit": exitScope,
         SwitchCase: verifyThenEnterScope,
         "SwitchCase:exit": exitScope,

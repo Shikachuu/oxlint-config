@@ -18,6 +18,11 @@ tester.run("anti-slop/require-readable-spacing", requireReadableSpacingRule, {
     "function f() {\n// return docs\nreturn 1;\n}",
     "const a = 1;\n\n\nconst b = 2;",
     "switch (x) { case 1: case 2: go(); break; default: stop(); }",
+    'declare module "x" {\n  interface X {\n    a: string;\n  }\n}\n\nexport const y = 1;',
+    "declare namespace N {\n  const a: string;\n}\n\nexport const y = 1;",
+    "function f() {\nconst o = { a: 1 };\nstop();\n}",
+    "function f() {\nconst g = () => ({ a: 1 });\nstop();\n}",
+    "namespace N {\nconst o = { a: 1 };\nstop();\n}",
   ],
   invalid: [
     { code: "const a = 1;\nconst b = 2;", output: "const a = 1;\n\nconst b = 2;", errors: [error] },
@@ -45,6 +50,31 @@ tester.run("anti-slop/require-readable-spacing", requireReadableSpacingRule, {
     {
       code: "function f() {\nconst a = 1;\nif (a) go();\n}",
       output: "function f() {\nconst a = 1;\n\nif (a) go();\n}",
+      errors: [error],
+    },
+    {
+      name: "block after a module declaration",
+      code: 'declare module "x" {\n  interface X {\n    a: string;\n  }\n}\n\nfunction f() {\nif (ok) { go(); }\nstop();\n}',
+      output:
+        'declare module "x" {\n  interface X {\n    a: string;\n  }\n}\n\nfunction f() {\nif (ok) { go(); }\n\nstop();\n}',
+      errors: [error],
+    },
+    {
+      name: "arrow function body",
+      code: "function f() {\nconst g = () => { go(); };\nstop();\n}",
+      output: "function f() {\nconst g = () => { go(); };\n\nstop();\n}",
+      errors: [error],
+    },
+    {
+      name: "switch",
+      code: "function f() {\nswitch (a) { case 1: go(); }\nstop();\n}",
+      output: "function f() {\nswitch (a) { case 1: go(); }\n\nstop();\n}",
+      errors: [error],
+    },
+    {
+      name: "try with finally",
+      code: "function f() {\ntry { go(); } finally { stop(); }\nend();\n}",
+      output: "function f() {\ntry { go(); } finally { stop(); }\n\nend();\n}",
       errors: [error],
     },
     {

@@ -8,7 +8,7 @@ import {
   skipChainExpression,
 } from "./padding-line-ast.ts"
 
-type NodeTest = (node: ESTree.Node, sourceCode: SourceCode) => boolean
+type NodeTest = (node: ESTree.Node, sourceCode: SourceCode, blockEnds: ReadonlySet<number>) => boolean
 
 export type NodeTestObject = {
   readonly test: NodeTest
@@ -83,7 +83,7 @@ const isCJSRequire = (node: ESTree.Node): boolean => {
   return call.type === "CallExpression" && call.callee.type === "Identifier" && call.callee.name === "require"
 }
 
-const isBlockLikeStatement = (node: ESTree.Node, sourceCode: SourceCode): boolean => {
+const isBlockLikeStatement = (node: ESTree.Node, sourceCode: SourceCode, blockEnds: ReadonlySet<number>): boolean => {
   if (node.type === "DoWhileStatement" && node.body.type === "BlockStatement") {
     return true
   }
@@ -94,10 +94,7 @@ const isBlockLikeStatement = (node: ESTree.Node, sourceCode: SourceCode): boolea
 
   const lastToken = sourceCode.getLastToken(node, isNotSemicolonToken)
 
-  const belongingNode =
-    lastToken && isClosingBraceToken(lastToken) ? sourceCode.getNodeByRangeIndex(lastToken.range[0]) : null
-
-  return !!belongingNode && (belongingNode.type === "BlockStatement" || belongingNode.type === "SwitchStatement")
+  return lastToken !== null && isClosingBraceToken(lastToken) && blockEnds.has(lastToken.range[1])
 }
 
 const isDirective = (node: ESTree.Node): boolean => {
@@ -147,11 +144,11 @@ const maybeMultilineStatementTypes = {
 const lineModeStatementTypes = Object.entries(maybeMultilineStatementTypes).flatMap(
   ([key, value]): Array<readonly [string, NodeTestObject]> => {
     const singleline: NodeTestObject = {
-      test: (node, sourceCode) => value.test(node, sourceCode) && isSingleLine(node),
+      test: (node, sourceCode, blockEnds) => value.test(node, sourceCode, blockEnds) && isSingleLine(node),
     }
 
     const multiline: NodeTestObject = {
-      test: (node, sourceCode) => value.test(node, sourceCode) && !isSingleLine(node),
+      test: (node, sourceCode, blockEnds) => value.test(node, sourceCode, blockEnds) && !isSingleLine(node),
     }
 
     return [
