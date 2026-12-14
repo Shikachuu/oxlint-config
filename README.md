@@ -11,12 +11,12 @@ mise install
 pnpm install
 ```
 
-| Command      | What it does                                            |
-| ------------ | ------------------------------------------------------- |
-| `pnpm lint`  | Fixes lint errors, formats, and typechecks              |
-| `pnpm check` | Runs format, lint and typecheck without writing         |
-| `pnpm test`  | Runs the rule and fixture tests                         |
-| `pnpm build` | Compiles the package and smoke-tests the packed tarball |
+| Command      | What it does                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------ |
+| `pnpm lint`  | Fixes lint errors, formats, and typechecks                                                 |
+| `pnpm check` | Runs format, lint and typecheck without writing                                            |
+| `pnpm test`  | Runs the rule and fixture tests                                                            |
+| `pnpm build` | Bundles the package with tsdown, runs publint and attw, and smoke-tests the packed tarball |
 
 ## Layout
 

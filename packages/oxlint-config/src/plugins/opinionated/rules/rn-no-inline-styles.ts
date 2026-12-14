@@ -1,5 +1,5 @@
 import { defineRule } from "@oxlint/plugins"
-import type { ESTree } from "@oxlint/plugins"
+import type { ESTree, Rule } from "@oxlint/plugins"
 
 import { isStyleAttribute } from "../shared/react-native-styles.ts"
 
@@ -33,7 +33,7 @@ const inlineObjects = (expression: ESTree.Expression): Array<ESTree.ObjectExpres
   return []
 }
 
-export const rnNoInlineStylesRule = defineRule({
+export const rnNoInlineStylesRule: Rule = defineRule({
   meta: {
     type: "suggestion",
     docs: { description: "Disallow object literals in React Native style props; declare them in `StyleSheet.create`." },

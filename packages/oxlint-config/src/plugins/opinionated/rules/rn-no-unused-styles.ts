@@ -1,4 +1,5 @@
 import { defineRule } from "@oxlint/plugins"
+import type { Rule } from "@oxlint/plugins"
 import type { ESTree, Variable } from "@oxlint/plugins"
 
 import { memberPropertyName, objectKeyName } from "../shared/property-name.ts"
@@ -46,7 +47,7 @@ const readStyleKeys = (variable: Variable): Set<string> | null => {
   return used
 }
 
-export const rnNoUnusedStylesRule = defineRule({
+export const rnNoUnusedStylesRule: Rule = defineRule({
   meta: {
     type: "suggestion",
     docs: { description: "Disallow `StyleSheet.create` entries that the file never reads." },

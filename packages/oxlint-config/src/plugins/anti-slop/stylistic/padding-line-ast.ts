@@ -2,7 +2,7 @@ import type { ESTree, Token as SyntaxToken, Comment, Location } from "@oxlint/pl
 
 type Token = SyntaxToken | Comment
 
-export const LINEBREAKS = new Set(["\r\n", "\r", "\n", "\u2028", "\u2029"])
+export const LINEBREAKS: Set<string> = new Set(["\r\n", "\r", "\n", "\u2028", "\u2029"])
 
 export const isClosingBraceToken = (token: Token): boolean => token.type === "Punctuator" && token.value === "}"
 

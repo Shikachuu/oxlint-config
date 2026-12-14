@@ -1,6 +1,6 @@
 import { defineRule } from "@oxlint/plugins"
 
-import type { ESTree } from "@oxlint/plugins"
+import type { ESTree, Rule } from "@oxlint/plugins"
 
 const isExistenceProbe = (node: ESTree.UnaryExpression): boolean => {
   const parent = node.parent
@@ -18,7 +18,7 @@ const isExistenceProbe = (node: ESTree.UnaryExpression): boolean => {
   return other.type === "Literal" && other.value === "undefined"
 }
 
-export const noRuntimeTypeofRule = defineRule({
+export const noRuntimeTypeofRule: Rule = defineRule({
   meta: {
     type: "problem",
     docs: {

@@ -7,6 +7,6 @@ RuleTester.describe = (text, method) => {
 
 RuleTester.it = it
 
-export const tester = new RuleTester({ languageOptions: { parserOptions: { lang: "ts" } } })
+export const tester: RuleTester = new RuleTester({ languageOptions: { parserOptions: { lang: "ts" } } })
 
-export const tsxTester = new RuleTester({ languageOptions: { parserOptions: { lang: "tsx" } } })
+export const tsxTester: RuleTester = new RuleTester({ languageOptions: { parserOptions: { lang: "tsx" } } })

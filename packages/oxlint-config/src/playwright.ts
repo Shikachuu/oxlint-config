@@ -69,7 +69,7 @@ type PlaywrightOptions = {
   files?: Array<string>
 }
 
-export const withPlaywright = (preset: Preset, options: PlaywrightOptions = {}) =>
+export const withPlaywright = (preset: Preset, options: PlaywrightOptions = {}): Preset =>
   mergeConfigs(preset, {
     jsPlugins: peerPlugins("playwright", { playwright: "eslint-plugin-playwright" }),
     overrides: [{ files: options.files ?? ["e2e/**/*.ts"], rules: playwrightRules }],

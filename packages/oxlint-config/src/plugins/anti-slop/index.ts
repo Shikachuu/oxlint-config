@@ -1,4 +1,5 @@
 import { eslintCompatPlugin } from "@oxlint/plugins"
+import type { Plugin } from "@oxlint/plugins"
 
 import { noModuleMockingRule } from "./rules/no-module-mocking.ts"
 import { noRuntimeTypeofRule } from "./rules/no-runtime-typeof.ts"
@@ -7,7 +8,7 @@ import { noUnknownParametersRule } from "./rules/no-unknown-parameters.ts"
 import { requireReadableSpacingRule } from "./rules/require-readable-spacing.ts"
 import { requireSafetyCommentForTypeAssertionRule } from "./rules/require-safety-comment-for-type-assertion.ts"
 
-const antiSlopPlugin = eslintCompatPlugin({
+const antiSlopPlugin: Plugin = eslintCompatPlugin({
   meta: { name: "anti-slop" },
   rules: {
     "no-module-mocking": noModuleMockingRule,

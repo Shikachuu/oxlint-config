@@ -1,8 +1,9 @@
 import { defineRule } from "@oxlint/plugins"
+import type { Rule } from "@oxlint/plugins"
 
 const contextNames = new Set(["c", "context", "ctx"])
 
-export const honoNoEnvOutsideModuleRule = defineRule({
+export const honoNoEnvOutsideModuleRule: Rule = defineRule({
   meta: {
     type: "suggestion",
     docs: {

@@ -1,6 +1,7 @@
 import { defineRule } from "@oxlint/plugins"
+import type { Rule } from "@oxlint/plugins"
 
-export const noDeleteRule = defineRule({
+export const noDeleteRule: Rule = defineRule({
   meta: {
     type: "suggestion",
     docs: { description: "Disallow the `delete` operator." },

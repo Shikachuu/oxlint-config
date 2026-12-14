@@ -3,6 +3,7 @@ packages:
   - fixtures/*
 
 catalog:
+  "@arethetypeswrong/core": 0.18.5
   "@changesets/cli": 3.1.0
   "@cloudflare/oxlint-config": 0.2.0
   "@oxlint/plugins": 1.97.0
@@ -16,7 +17,9 @@ catalog:
   oxfmt: 0.82.0
   oxlint: 1.97.0
   oxlint-tsgolint: 7.0.2009
+  publint: 0.3.25
   react: 19.3.1
+  tsdown: 0.23.10
   typescript: 7.0.2
   vitest: 5.1.2
   zod: 4.6.7

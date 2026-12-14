@@ -1,5 +1,5 @@
 import { defineRule } from "@oxlint/plugins"
-import type { ESTree } from "@oxlint/plugins"
+import type { ESTree, Rule } from "@oxlint/plugins"
 
 const breaksEarly = (statement: ESTree.Statement): boolean => {
   if (statement.type === "BlockStatement") {
@@ -26,7 +26,7 @@ const chainBreaksEarly = (node: ESTree.IfStatement): boolean => {
   return parent.type !== "IfStatement" || parent.alternate !== node || chainBreaksEarly(parent)
 }
 
-export const noUselessElseRule = defineRule({
+export const noUselessElseRule: Rule = defineRule({
   meta: {
     type: "suggestion",
     docs: { description: "Disallow `else` after an `if` chain whose branches all return, throw, break, or continue." },

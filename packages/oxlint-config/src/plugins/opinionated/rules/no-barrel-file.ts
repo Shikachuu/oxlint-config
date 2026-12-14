@@ -1,6 +1,7 @@
 import { defineRule } from "@oxlint/plugins"
+import type { Rule } from "@oxlint/plugins"
 
-export const noBarrelFileRule = defineRule({
+export const noBarrelFileRule: Rule = defineRule({
   meta: {
     type: "suggestion",
     docs: { description: "Disallow re-exporting values from other modules." },

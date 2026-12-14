@@ -1,5 +1,5 @@
 import { defineRule } from "@oxlint/plugins"
-import type { ESTree } from "@oxlint/plugins"
+import type { ESTree, Rule } from "@oxlint/plugins"
 
 import { memberPropertyName } from "../shared/property-name.ts"
 
@@ -15,7 +15,7 @@ const isRequestObject = (expression: ESTree.Expression): boolean => {
   return name === "req" || (name === "raw" && isRequestObject(expression.object))
 }
 
-export const honoRequireValidatorRule = defineRule({
+export const honoRequireValidatorRule: Rule = defineRule({
   meta: {
     type: "problem",
     docs: {

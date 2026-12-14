@@ -1,8 +1,8 @@
-import { defineConfig } from "oxlint"
+import type { OxlintConfig } from "oxlint"
 
 import { core } from "./src/core.ts"
 
-export default defineConfig({
+const config: OxlintConfig = {
   ...core,
   ignorePatterns: [...core.ignorePatterns, "dist/**"],
   overrides: [
@@ -16,4 +16,6 @@ export default defineConfig({
       rules: { "vitest/valid-describe-callback": "off", "vitest/valid-title": "off" },
     },
   ],
-})
+}
+
+export default config

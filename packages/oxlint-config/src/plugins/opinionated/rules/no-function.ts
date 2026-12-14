@@ -1,5 +1,5 @@
 import { defineRule } from "@oxlint/plugins"
-import type { ESTree } from "@oxlint/plugins"
+import type { ESTree, Rule } from "@oxlint/plugins"
 
 const isMethod = (node: ESTree.Function) => {
   const { parent } = node
@@ -11,7 +11,7 @@ const isMethod = (node: ESTree.Function) => {
   return parent.type === "MethodDefinition" || parent.type === "TSAbstractMethodDefinition"
 }
 
-export const noFunctionRule = defineRule({
+export const noFunctionRule: Rule = defineRule({
   meta: {
     type: "suggestion",
     docs: {

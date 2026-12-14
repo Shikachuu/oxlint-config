@@ -1,13 +1,15 @@
 import { extname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
-export const localPlugin = (name: string) =>
+import type { PluginEntry } from "./merge.ts"
+
+export const localPlugin = (name: string): string =>
   join(import.meta.dirname, "plugins", name, `index${extname(import.meta.filename)}`)
 
 const packageList = new Intl.ListFormat("en", { type: "conjunction" })
 
-export const peerPlugins = (entry: string, plugins: Record<string, string>) => {
-  const found: Array<{ name: string; specifier: string }> = []
+export const peerPlugins = (entry: string, plugins: Record<string, string>): Array<PluginEntry> => {
+  const found: Array<PluginEntry> = []
   const missing: Array<string> = []
 
   for (const [name, specifier] of Object.entries(plugins)) {

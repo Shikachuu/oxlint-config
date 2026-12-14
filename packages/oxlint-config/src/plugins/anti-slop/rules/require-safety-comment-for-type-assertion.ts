@@ -1,4 +1,5 @@
 import { defineRule } from "@oxlint/plugins"
+import type { Rule } from "@oxlint/plugins"
 
 import type { ESTree, SourceCode } from "@oxlint/plugins"
 
@@ -58,7 +59,7 @@ const hasSafetyComment = (sourceCode: SourceCode, node: TypeAssertion): boolean 
   }
 }
 
-export const requireSafetyCommentForTypeAssertionRule = defineRule({
+export const requireSafetyCommentForTypeAssertionRule: Rule = defineRule({
   meta: {
     type: "problem",
     docs: {

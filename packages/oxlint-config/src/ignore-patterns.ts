@@ -12,7 +12,7 @@ const agentDirectories = [
   ".windsurf",
 ]
 
-export const ignorePatterns = [
+export const ignorePatterns: Array<string> = [
   ...agentDirectories.map((directory) => `**/${directory}/**`),
   "**/*.gen.ts",
   "**/src/gen/**",

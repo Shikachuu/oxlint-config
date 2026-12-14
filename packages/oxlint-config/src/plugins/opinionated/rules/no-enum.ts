@@ -1,6 +1,7 @@
 import { defineRule } from "@oxlint/plugins"
+import type { Rule } from "@oxlint/plugins"
 
-export const noEnumRule = defineRule({
+export const noEnumRule: Rule = defineRule({
   meta: {
     type: "suggestion",
     docs: { description: "Disallow TypeScript enums." },

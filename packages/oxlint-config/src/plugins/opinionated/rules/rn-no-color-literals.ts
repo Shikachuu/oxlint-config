@@ -1,5 +1,5 @@
 import { defineRule } from "@oxlint/plugins"
-import type { ESTree } from "@oxlint/plugins"
+import type { ESTree, Rule } from "@oxlint/plugins"
 
 import { objectKeyName } from "../shared/property-name.ts"
 import { isInStyle } from "../shared/react-native-styles.ts"
@@ -20,7 +20,7 @@ const stringLiterals = (expression: ESTree.Node): Array<ESTree.Node> => {
   return isString ? [expression] : []
 }
 
-export const rnNoColorLiteralsRule = defineRule({
+export const rnNoColorLiteralsRule: Rule = defineRule({
   meta: {
     type: "suggestion",
     docs: { description: "Disallow color string literals in React Native styles; read colors from the theme." },

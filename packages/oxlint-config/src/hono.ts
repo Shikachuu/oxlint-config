@@ -1,7 +1,8 @@
 import { core } from "./core.ts"
+import type { Preset } from "./merge.ts"
 import { mergeConfigs } from "./merge.ts"
 
-export const hono = mergeConfigs(core, {
+export const hono: Preset = mergeConfigs(core, {
   rules: {
     "eslint/no-restricted-imports": [
       "error",

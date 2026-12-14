@@ -213,7 +213,7 @@ const fixedStatementTypes = {
   "function-overload": newNodeTypeTester("TSDeclareFunction"),
 } satisfies Record<string, NodeTestObject>
 
-export const statementTypes = new Map<string, NodeTestObject>([
+export const statementTypes: Map<string, NodeTestObject> = new Map<string, NodeTestObject>([
   ...Object.entries(fixedStatementTypes),
   ...lineModeStatementTypes,
 ])

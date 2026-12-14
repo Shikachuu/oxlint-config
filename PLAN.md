@@ -19,7 +19,8 @@
 - Name: `@shikachuu/oxlint-config`, published to public npm under the `shikachuu` org.
 - License: MIT. The vendored anti-slop and ESLint Stylistic code keeps its MIT notices.
 - Exports: `core`, `hono`, `honoJsx`, `react`, `reactNative`, `withPlaywright(preset, { files })` and `oxfmt`. The merge function is internal.
-- Inside the repo, `exports` point at `src/*.ts`. `publishConfig.exports` point at `dist/*.js`.
+- tsdown writes both export maps: `exports` point at `src/*.ts` inside the repo, `publishConfig.exports` point at `dist/*.mjs`.
+- Declarations come from oxc, so every exported value needs an explicit type (`isolatedDeclarations`).
 - `@cloudflare/oxlint-config` is pinned to an exact version.
 - Framework plugins are optional peer dependencies.
 
@@ -77,7 +78,7 @@ fixtures/<preset>/        private workspaces that lint valid/ and invalid/ sampl
 - `pnpm lint` runs `oxlint --fix` and `tsc` in each workspace, then `oxfmt` on the repo.
 - `pnpm check` runs `oxfmt --check`, then `oxlint` and `tsc` in each workspace. It writes nothing.
 - `pnpm test` runs RuleTester tests for each custom rule, the fixture tests and the `--print-config` snapshots.
-- `pnpm build` compiles to `dist`, packs the tarball, installs it in a temp directory and lints a bad file with every preset.
+- `pnpm build` bundles to `dist` with tsdown, runs publint and attw, then packs the tarball and installs it in two temp projects. One has every peer and lints a bad file with every preset. The other has only `oxlint` and `oxlint-tsgolint`: core and hono must still lint, and react-native must fail with the missing-peer message.
 - CI runs `pnpm check && pnpm test && pnpm build`.
 
 ## Tests
@@ -99,6 +100,6 @@ fixtures/<preset>/        private workspaces that lint valid/ and invalid/ sampl
 1. Bootstrap: git, mise, pnpm workspace, root scripts, oxfmt config, license.
 2. Core: port she-works-in-flow's config and plugins, rename `swif` to `opinionated`, remove the React rules, add the merge function, lint the repo with core.
 3. Presets: hono, hono-jsx, react, react-native, playwright, each with a fixture.
-4. Build: `tsc` to `dist`, `publishConfig.exports`, tarball smoke test.
+4. Build: tsdown to `dist`, generated `publishConfig.exports`, publint, attw, tarball smoke test.
 5. CI and release: setup action with `jdx/mise-action` pinned to a SHA, the check workflow, changesets with trusted publishing.
 6. Move she-works-in-flow and skinapp to the published package and delete their local `lint-config` packages.

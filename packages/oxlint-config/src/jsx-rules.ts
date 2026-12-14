@@ -1,4 +1,6 @@
-export const reactCompilerRules = [
+import type { Rules } from "./merge.ts"
+
+export const reactCompilerRules: Array<string> = [
   "react/error-boundaries",
   "react/globals",
   "react/immutability",
@@ -13,7 +15,7 @@ export const reactCompilerRules = [
   "react/use-memo",
 ]
 
-export const legacyClassComponentRules = [
+export const legacyClassComponentRules: Array<string> = [
   "react/display-name",
   "react/no-direct-mutation-state",
   "react/no-find-dom-node",
@@ -23,7 +25,7 @@ export const legacyClassComponentRules = [
   "react/require-render-return",
 ]
 
-export const reactDomRules = [
+export const reactDomRules: Array<string> = [
   "react/button-has-type",
   "react/checked-requires-onchange-or-readonly",
   "react/iframe-missing-sandbox",
@@ -36,7 +38,7 @@ export const reactDomRules = [
   "react/void-dom-elements-no-children",
 ]
 
-export const sharedJsxRules = {
+export const sharedJsxRules: Rules = {
   "jsx-a11y/anchor-ambiguous-text": "error",
   "react/no-danger": "error",
   "react/react-in-jsx-scope": "off",

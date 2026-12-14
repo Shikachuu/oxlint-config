@@ -1,8 +1,10 @@
 import type { ExternalPluginEntry, OxlintConfig, OxlintOverride } from "oxlint"
 
-type Rules = NonNullable<OxlintConfig["rules"]>
+export type Rules = NonNullable<OxlintConfig["rules"]>
 
-type Plugins = NonNullable<OxlintConfig["plugins"]>
+export type Plugins = NonNullable<OxlintConfig["plugins"]>
+
+export type PluginEntry = { name: string; specifier: string }
 
 export type Preset = OxlintConfig & {
   plugins: Plugins

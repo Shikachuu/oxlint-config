@@ -2,7 +2,7 @@ import type { OxfmtConfig } from "oxfmt"
 
 import { ignorePatterns } from "./ignore-patterns.ts"
 
-export const formatter = {
+export const formatter: OxfmtConfig & { ignorePatterns: Array<string> } = {
   printWidth: 120,
   tabWidth: 2,
   useTabs: false,
@@ -20,4 +20,4 @@ export const formatter = {
     functions: ["clsx", "cn", "cva", "tw", "twMerge"],
   },
   ignorePatterns,
-} satisfies OxfmtConfig
+}

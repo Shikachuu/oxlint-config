@@ -16,41 +16,22 @@
     "./core": "./src/core.ts",
     "./hono": "./src/hono.ts",
     "./hono-jsx": "./src/hono-jsx.ts",
+    "./oxfmt": "./src/oxfmt.ts",
+    "./playwright": "./src/playwright.ts",
     "./react": "./src/react.ts",
     "./react-native": "./src/react-native.ts",
-    "./playwright": "./src/playwright.ts",
-    "./oxfmt": "./src/oxfmt.ts"
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "exports": {
-      "./core": {
-        "types": "./dist/core.d.ts",
-        "default": "./dist/core.js"
-      },
-      "./hono": {
-        "types": "./dist/hono.d.ts",
-        "default": "./dist/hono.js"
-      },
-      "./hono-jsx": {
-        "types": "./dist/hono-jsx.d.ts",
-        "default": "./dist/hono-jsx.js"
-      },
-      "./react": {
-        "types": "./dist/react.d.ts",
-        "default": "./dist/react.js"
-      },
-      "./react-native": {
-        "types": "./dist/react-native.d.ts",
-        "default": "./dist/react-native.js"
-      },
-      "./playwright": {
-        "types": "./dist/playwright.d.ts",
-        "default": "./dist/playwright.js"
-      },
-      "./oxfmt": {
-        "types": "./dist/oxfmt.d.ts",
-        "default": "./dist/oxfmt.js"
-      }
+      "./core": "./dist/core.mjs",
+      "./hono": "./dist/hono.mjs",
+      "./hono-jsx": "./dist/hono-jsx.mjs",
+      "./oxfmt": "./dist/oxfmt.mjs",
+      "./playwright": "./dist/playwright.mjs",
+      "./react": "./dist/react.mjs",
+      "./react-native": "./dist/react-native.mjs",
+      "./package.json": "./package.json"
     },
     "access": "public",
     "provenance": true
@@ -59,13 +40,14 @@
     "lint": "oxlint --type-aware --deny-warnings --fix && tsc",
     "check": "oxlint --type-aware --deny-warnings && tsc",
     "test": "vitest run",
-    "build": "rm -rf dist && tsc -p tsconfig.build.json && cp src/plugins/anti-slop/LICENSE dist/plugins/anti-slop/LICENSE && node scripts/smoke-pack.ts"
+    "build": "tsdown && node scripts/smoke-pack.ts"
   },
   "dependencies": {
     "@cloudflare/oxlint-config": "catalog:",
     "@oxlint/plugins": "catalog:"
   },
   "devDependencies": {
+    "@arethetypeswrong/core": "catalog:",
     "@react-native/eslint-plugin": "catalog:",
     "@types/node": "catalog:",
     "eslint-plugin-expo": "catalog:",
@@ -73,6 +55,8 @@
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
+    "publint": "catalog:",
+    "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "zod": "catalog:"

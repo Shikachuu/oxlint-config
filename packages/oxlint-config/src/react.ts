@@ -1,8 +1,9 @@
 import { core, upstreamJsxRules } from "./core.ts"
 import { sharedJsxRules } from "./jsx-rules.ts"
+import type { Preset } from "./merge.ts"
 import { mergeConfigs } from "./merge.ts"
 
-export const react = mergeConfigs(core, {
+export const react: Preset = mergeConfigs(core, {
   plugins: ["react", "jsx-a11y"],
   rules: {
     ...upstreamJsxRules,

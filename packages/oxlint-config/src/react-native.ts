@@ -1,9 +1,10 @@
 import { legacyClassComponentRules, reactDomRules } from "./jsx-rules.ts"
+import type { Preset } from "./merge.ts"
 import { mergeConfigs, withoutPlugins } from "./merge.ts"
 import { peerPlugins } from "./plugin-path.ts"
 import { react } from "./react.ts"
 
-export const reactNative = mergeConfigs(
+export const reactNative: Preset = mergeConfigs(
   withoutPlugins(react, ["jsx-a11y"], (name) => name.startsWith("jsx-a11y/")),
   {
     jsPlugins: peerPlugins("react-native", {

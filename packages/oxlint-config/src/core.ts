@@ -1,6 +1,7 @@
 import cloudflare from "@cloudflare/oxlint-config"
 
 import { ignorePatterns } from "./ignore-patterns.ts"
+import type { Preset, Rules } from "./merge.ts"
 import { mergeConfigs, pickRules, toPreset, withoutPlugins } from "./merge.ts"
 import { localPlugin } from "./plugin-path.ts"
 
@@ -9,9 +10,9 @@ const isJsxRule = (name: string) =>
 
 const upstream = toPreset(cloudflare)
 
-export const upstreamJsxRules = pickRules(upstream.rules, isJsxRule)
+export const upstreamJsxRules: Rules = pickRules(upstream.rules, isJsxRule)
 
-export const core = mergeConfigs(withoutPlugins(upstream, ["react", "jsx-a11y"], isJsxRule), {
+export const core: Preset = mergeConfigs(withoutPlugins(upstream, ["react", "jsx-a11y"], isJsxRule), {
   ignorePatterns,
   plugins: ["eslint", "typescript", "unicorn", "oxc", "import", "promise", "node", "vitest"],
   jsPlugins: [

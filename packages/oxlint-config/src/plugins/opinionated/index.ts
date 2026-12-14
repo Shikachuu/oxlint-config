@@ -1,4 +1,5 @@
 import { eslintCompatPlugin } from "@oxlint/plugins"
+import type { Plugin } from "@oxlint/plugins"
 
 import { honoNoEnvOutsideModuleRule } from "./rules/hono-no-env-outside-module.ts"
 import { honoRequireValidatorRule } from "./rules/hono-require-validator.ts"
@@ -11,7 +12,7 @@ import { rnNoColorLiteralsRule } from "./rules/rn-no-color-literals.ts"
 import { rnNoInlineStylesRule } from "./rules/rn-no-inline-styles.ts"
 import { rnNoUnusedStylesRule } from "./rules/rn-no-unused-styles.ts"
 
-const opinionatedPlugin = eslintCompatPlugin({
+const opinionatedPlugin: Plugin = eslintCompatPlugin({
   meta: { name: "opinionated" },
   rules: {
     "hono-no-env-outside-module": honoNoEnvOutsideModuleRule,

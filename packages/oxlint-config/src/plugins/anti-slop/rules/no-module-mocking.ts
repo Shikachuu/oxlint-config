@@ -1,4 +1,5 @@
 import { defineRule } from "@oxlint/plugins"
+import type { Rule } from "@oxlint/plugins"
 
 import { resolveVariable } from "../shared/scope.ts"
 
@@ -62,7 +63,7 @@ const moduleMockCall = (sourceCode: SourceCode, callee: ESTree.Expression): bool
   return property.type === "Literal" && moduleMockMethods.has(String(property.value))
 }
 
-export const noModuleMockingRule = defineRule({
+export const noModuleMockingRule: Rule = defineRule({
   meta: {
     type: "problem",
     docs: {

@@ -34,3 +34,6 @@ jobs:
 
       - name: Build and smoke-test the tarball
         run: pnpm build
+
+      - name: Check generated files are committed
+        run: git diff --exit-code

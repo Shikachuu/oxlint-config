@@ -1,5 +1,5 @@
 import { defineRule } from "@oxlint/plugins"
-import type { ESTree } from "@oxlint/plugins"
+import type { ESTree, Rule } from "@oxlint/plugins"
 
 const FORBIDDEN_SYMBOL_NAME = "shape"
 
@@ -25,7 +25,7 @@ const isBorrowedName = (node: ESTree.Node): boolean => {
   return parent?.type === "JSXAttribute"
 }
 
-export const noForbiddenTermInSymbolNamesRule = defineRule({
+export const noForbiddenTermInSymbolNamesRule: Rule = defineRule({
   meta: {
     type: "problem",
     docs: {
