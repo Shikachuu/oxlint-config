@@ -1,6 +1,6 @@
 {
   "name": "@shikachuu/oxlint-config",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Strict oxlint and oxfmt presets for TypeScript, Hono, hono/jsx, React, React Native and Playwright",
   "license": "MIT",
   "repository": {
