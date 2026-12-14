@@ -70,24 +70,27 @@ package.json              root scripts
 pnpm-workspace.yaml       package list, catalog, pnpm settings
 oxfmt.config.ts
 packages/oxlint-config/   the published package
-fixtures/<preset>/        private workspaces that lint valid/ and invalid/ samples
+e2e/                      end-to-end tests against the packed tarball
+e2e/fixtures/<name>/      consumer projects installed from the tarball
 ```
 
 ## Scripts
 
 - `pnpm lint` runs `oxlint --fix` and `tsc` in each workspace, then `oxfmt` on the repo.
 - `pnpm check` runs `oxfmt --check`, then `oxlint` and `tsc` in each workspace. It writes nothing.
-- `pnpm test` runs RuleTester tests for each custom rule, the fixture tests and the `--print-config` snapshots.
-- `pnpm build` bundles to `dist` with tsdown, runs publint and attw, then packs the tarball and installs it in two temp projects. One has every peer and lints a bad file with every preset. The other has only `oxlint` and `oxlint-tsgolint`: core and hono must still lint, and react-native must fail with the missing-peer message.
+- `pnpm test` runs RuleTester tests for each custom rule, then the e2e tests. The e2e setup builds and packs the package and installs each fixture from the tarball.
+- `pnpm build` bundles to `dist` with tsdown and runs publint and attw.
 - CI runs `pnpm check && pnpm test && pnpm build`.
 
 ## Tests
 
-- Each fixture's `valid/` must lint clean.
+- Each preset fixture lints clean outside `invalid/` and typechecks against the published `.d.mts` files.
 - Each file in `invalid/` is named `<plugin>__<rule>` and must trigger that rule. Other rules may fire too; the config snapshots catch drift.
 - A core fixture fails if any `react/*` or `jsx-a11y/*` rule is active.
 - `--print-config` snapshots make every upstream bump a reviewable diff.
 - A configured rule or plugin name that does not exist fails the test run.
+- A fixture with only the required peers lints with hono, and react-native and playwright fail with the missing-peer message.
+- The installed package contains the anti-slop LICENSE, and the shared oxfmt config formats a fixture.
 
 ## Releases
 
@@ -100,6 +103,6 @@ fixtures/<preset>/        private workspaces that lint valid/ and invalid/ sampl
 1. Bootstrap: git, mise, pnpm workspace, root scripts, oxfmt config, license.
 2. Core: port she-works-in-flow's config and plugins, rename `swif` to `opinionated`, remove the React rules, add the merge function, lint the repo with core.
 3. Presets: hono, hono-jsx, react, react-native, playwright, each with a fixture.
-4. Build: tsdown to `dist`, generated `publishConfig.exports`, publint, attw, tarball smoke test.
+4. Build: tsdown to `dist`, generated `publishConfig.exports`, publint, attw. The e2e package tests the packed tarball.
 5. CI and release: setup action with `jdx/mise-action` pinned to a SHA, the check workflow, changesets with trusted publishing.
 6. Move she-works-in-flow and skinapp to the published package and delete their local `lint-config` packages.

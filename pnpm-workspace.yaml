@@ -1,6 +1,6 @@
 packages:
   - packages/*
-  - fixtures/*
+  - e2e
 
 catalog:
   "@arethetypeswrong/core": 0.18.5
@@ -22,6 +22,7 @@ catalog:
   tsdown: 0.23.10
   typescript: 7.0.2
   vitest: 5.1.2
+  yaml: 2.9.1
   zod: 4.6.7
 
 allowBuilds:

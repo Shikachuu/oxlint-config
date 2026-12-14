@@ -1,0 +1,20 @@
+{
+  "name": "@shikachuu/oxlint-config-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "oxlint --type-aware --deny-warnings --disable-nested-config --fix && tsc",
+    "check": "oxlint --type-aware --deny-warnings --disable-nested-config && tsc",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@shikachuu/oxlint-config": "workspace:*",
+    "@types/node": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "yaml": "catalog:",
+    "zod": "catalog:"
+  }
+}

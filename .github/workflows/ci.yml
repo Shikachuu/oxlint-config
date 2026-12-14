@@ -29,11 +29,11 @@ jobs:
       - name: Check format, lint and types
         run: pnpm check
 
+      - name: Build
+        run: pnpm build
+
       - name: Test
         run: pnpm test
-
-      - name: Build and smoke-test the tarball
-        run: pnpm build
 
       - name: Check generated files are committed
         run: git diff --exit-code

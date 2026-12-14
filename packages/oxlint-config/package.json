@@ -40,7 +40,7 @@
     "lint": "oxlint --type-aware --deny-warnings --fix && tsc",
     "check": "oxlint --type-aware --deny-warnings && tsc",
     "test": "vitest run",
-    "build": "tsdown && node scripts/smoke-pack.ts"
+    "build": "tsdown"
   },
   "dependencies": {
     "@cloudflare/oxlint-config": "catalog:",

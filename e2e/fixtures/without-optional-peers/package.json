@@ -1,0 +1,11 @@
+{
+  "name": "@fixtures/without-optional-peers",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@shikachuu/oxlint-config": "file:../../.pack/oxlint-config.tgz",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2"
+  }
+}

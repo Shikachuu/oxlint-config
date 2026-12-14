@@ -1,14 +1,10 @@
-import { spawnSync } from "node:child_process"
 import { readdirSync } from "node:fs"
 import { basename, extname, join } from "node:path"
+
 import { describe, expect, it } from "vitest"
 import { z } from "zod/mini"
 
-const fixturesRoot = join(import.meta.dirname, "../../../fixtures")
-
-const oxlint = join(import.meta.dirname, "../node_modules/.bin/oxlint")
-
-const fixtures = readdirSync(fixturesRoot)
+import { installedDirectory, presetFixtures, runBin, runOxlint } from "./fixtures.ts"
 
 const diagnosticsSchema = z.object({
   diagnostics: z.array(z.object({ code: z.string(), filename: z.string() })),
@@ -21,18 +17,6 @@ const configSchema = z.looseObject({
 })
 
 const isJsxName = (name: string) => /^(react|react-hooks|jsx-a11y)(\/|$)/u.test(name)
-
-const runOxlint = <Output>(fixture: string, args: Array<string>, schema: z.ZodMiniType<Output>): Output => {
-  const result = spawnSync(oxlint, args, { cwd: join(fixturesRoot, fixture), encoding: "utf8" })
-
-  try {
-    return schema.parse(JSON.parse(result.stdout))
-  } catch (error) {
-    throw new Error(`oxlint ${args.join(" ")} failed in fixtures/${fixture}:\n${result.stdout}${result.stderr}`, {
-      cause: error,
-    })
-  }
-}
 
 const expectedCode = (file: string) => {
   const [plugin, rule] = basename(file, extname(file)).split("__")
@@ -62,11 +46,31 @@ const printedConfig = (fixture: string) => {
   }
 }
 
-describe.each(fixtures)("%s preset", (fixture) => {
+describe.each(presetFixtures)("%s preset", (fixture) => {
+  it("lints the valid files clean", () => {
+    const { status, output } = runBin(fixture, "oxlint", [
+      "--type-aware",
+      "--deny-warnings",
+      "--format",
+      "unix",
+      "--ignore-pattern",
+      "invalid/**",
+    ])
+
+    expect({ status, output }).toEqual({ status: 0, output: "" })
+  })
+
+  it("typechecks against the published types", () => {
+    const { status, output } = runBin(fixture, "tsc", ["-p", "."])
+
+    expect({ status, output }).toEqual({ status: 0, output: "" })
+  })
+
   it("reports the rule each invalid file is named after", () => {
     const codes = reportedCodes(fixture)
-    const files = readdirSync(join(fixturesRoot, fixture, "invalid"))
+    const files = readdirSync(join(installedDirectory(fixture), "invalid"))
 
+    expect(files).not.toHaveLength(0)
     expect(files.filter((file) => codes.get(file)?.has(expectedCode(file)) !== true)).toEqual([])
   })
 

@@ -2,19 +2,15 @@
   "name": "@fixtures/react-native",
   "private": true,
   "type": "module",
-  "scripts": {
-    "lint": "oxlint --type-aware --deny-warnings --fix --ignore-pattern 'invalid/**' && tsc",
-    "check": "oxlint --type-aware --deny-warnings --ignore-pattern 'invalid/**' && tsc"
-  },
   "devDependencies": {
-    "@react-native/eslint-plugin": "catalog:",
-    "@shikachuu/oxlint-config": "workspace:*",
-    "@types/node": "catalog:",
-    "@types/react": "catalog:",
-    "eslint-plugin-expo": "catalog:",
-    "oxlint": "catalog:",
-    "oxlint-tsgolint": "catalog:",
-    "react": "catalog:",
-    "typescript": "catalog:"
+    "@react-native/eslint-plugin": "0.89.0",
+    "@shikachuu/oxlint-config": "file:../../.pack/oxlint-config.tgz",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "eslint-plugin-expo": "1.2.1",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "react": "19.3.1",
+    "typescript": "7.0.2"
   }
 }

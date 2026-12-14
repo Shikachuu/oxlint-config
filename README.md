@@ -11,18 +11,21 @@ mise install
 pnpm install
 ```
 
-| Command      | What it does                                                                               |
-| ------------ | ------------------------------------------------------------------------------------------ |
-| `pnpm lint`  | Fixes lint errors, formats, and typechecks                                                 |
-| `pnpm check` | Runs format, lint and typecheck without writing                                            |
-| `pnpm test`  | Runs the rule and fixture tests                                                            |
-| `pnpm build` | Bundles the package with tsdown, runs publint and attw, and smoke-tests the packed tarball |
+| Command      | What it does                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------- |
+| `pnpm lint`  | Fixes lint errors, formats, and typechecks                                                        |
+| `pnpm check` | Runs format, lint and typecheck without writing                                                   |
+| `pnpm test`  | Runs the rule tests, then builds and packs the package and runs the e2e tests against the tarball |
+| `pnpm build` | Bundles the package with tsdown and runs publint and attw                                         |
 
 ## Layout
 
 - `packages/oxlint-config` is the published package.
-- `fixtures/<preset>` are private workspaces that use one preset each. `valid/` must lint clean. Each file in `invalid/` is named `<plugin>__<rule>` and must trigger that rule. Fixture checks lint everything except `invalid/`.
-- `packages/oxlint-config/src/__snapshots__` holds the resolved config of every fixture. An upstream bump shows up as a diff there. Run `pnpm --filter @shikachuu/oxlint-config exec vitest run -u` to accept it.
+- `e2e` holds the end-to-end tests. Its global setup builds and packs the package, copies the tarball and `e2e/fixtures` to `oxlint-config-e2e` in the system temp directory, and installs every fixture there from the tarball. Nothing above that directory has a `node_modules`, so a dependency the package forgets to declare fails the tests the same way it would for a user.
+- Each preset fixture uses one preset. Everything except `invalid/` must lint clean and typecheck against the published types. Each file in `invalid/` is named `<plugin>__<rule>` and must trigger that rule.
+- `e2e/fixtures/without-optional-peers` installs only `oxlint` and `oxlint-tsgolint`. The hono preset must lint there, and the react-native and playwright presets must fail with the message that names the missing plugins.
+- Fixture dependencies use exact versions because they install outside the workspace. A test fails when they differ from the catalog in `pnpm-workspace.yaml`.
+- `e2e/tests/__snapshots__` holds the resolved config of every preset fixture. An upstream bump shows up as a diff there. Run `pnpm --filter @shikachuu/oxlint-config-e2e exec vitest run -u` to accept it.
 
 ## Releases
 

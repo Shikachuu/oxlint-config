@@ -2,16 +2,12 @@
   "name": "@fixtures/hono-jsx",
   "private": true,
   "type": "module",
-  "scripts": {
-    "lint": "oxlint --type-aware --deny-warnings --fix --ignore-pattern 'invalid/**' && tsc",
-    "check": "oxlint --type-aware --deny-warnings --ignore-pattern 'invalid/**' && tsc"
-  },
   "devDependencies": {
-    "@shikachuu/oxlint-config": "workspace:*",
-    "@types/node": "catalog:",
-    "hono": "catalog:",
-    "oxlint": "catalog:",
-    "oxlint-tsgolint": "catalog:",
-    "typescript": "catalog:"
+    "@shikachuu/oxlint-config": "file:../../.pack/oxlint-config.tgz",
+    "@types/node": "26.6.11",
+    "hono": "5.0.1",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2"
   }
 }
