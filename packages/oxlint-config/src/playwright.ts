@@ -2,7 +2,7 @@ import type { OxlintConfig } from "oxlint"
 
 import { mergeConfigs } from "./merge.ts"
 import type { Preset } from "./merge.ts"
-import { packagePlugin } from "./plugin-path.ts"
+import { peerPlugins } from "./plugin-path.ts"
 
 const playwrightRules: NonNullable<OxlintConfig["rules"]> = {
   "playwright/consistent-spacing-between-blocks": "error",
@@ -71,6 +71,6 @@ type PlaywrightOptions = {
 
 export const withPlaywright = (preset: Preset, options: PlaywrightOptions = {}) =>
   mergeConfigs(preset, {
-    jsPlugins: [{ name: "playwright", specifier: packagePlugin("eslint-plugin-playwright") }],
+    jsPlugins: peerPlugins("playwright", { playwright: "eslint-plugin-playwright" }),
     overrides: [{ files: options.files ?? ["e2e/**/*.ts"], rules: playwrightRules }],
   })

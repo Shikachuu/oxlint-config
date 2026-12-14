@@ -18,13 +18,24 @@ const presetConfigs = [
   'import { core } from "@shikachuu/oxlint-config/core"\nimport { withPlaywright } from "@shikachuu/oxlint-config/playwright"\n\nexport default defineConfig(withPlaywright(core))',
 ]
 
-const peers = [
+const requiredPeers = ["oxlint", "oxlint-tsgolint"]
+
+const allPeers = [
+  ...requiredPeers,
   "@react-native/eslint-plugin",
   "eslint-plugin-expo",
   "eslint-plugin-playwright",
   "oxfmt",
-  "oxlint",
-  "oxlint-tsgolint",
+]
+
+const presetsWithoutOptionalPeers = [presetConfig("core", "core"), presetConfig("hono", "hono")]
+
+const missingPeerErrors = [
+  {
+    config: presetConfig("reactNative", "react-native"),
+    message:
+      "@shikachuu/oxlint-config/react-native needs @react-native/eslint-plugin and eslint-plugin-expo. Add them to your devDependencies.",
+  },
 ]
 
 const manifestSchema = z.object({ version: z.string() })
@@ -40,15 +51,48 @@ const run = (command: string, args: Array<string>, cwd: string) =>
 
 const expectedCodes = ["opinionated(no-enum)", "anti-slop(require-safety-comment-for-type-assertion)"]
 
-const lintReport = (cwd: string) => {
-  const result = spawnSync(join(cwd, "node_modules/.bin/oxlint"), ["--format", "unix", "bad.ts"], {
-    cwd,
-    encoding: "utf8",
-  })
+const lint = (cwd: string, config: string) => {
+  writeFileSync(join(cwd, "oxlint.config.ts"), `import { defineConfig } from "oxlint"\n\n${config}\n`)
+
+  return spawnSync(join(cwd, "node_modules/.bin/oxlint"), ["--format", "unix", "bad.ts"], { cwd, encoding: "utf8" })
+}
+
+const expectReport = (cwd: string, config: string) => {
+  const result = lint(cwd, config)
 
   if (result.status !== 1 || !expectedCodes.every((code) => result.stdout.includes(code))) {
     throw new Error(`The packed presets did not report ${expectedCodes.join(", ")}:\n${result.stdout}${result.stderr}`)
   }
+}
+
+const expectConfigError = (cwd: string, config: string, message: string) => {
+  const result = lint(cwd, config)
+
+  if (result.status === 0 || !`${result.stdout}${result.stderr}`.includes(message)) {
+    throw new Error(`The packed preset did not fail with "${message}":\n${result.stdout}${result.stderr}`)
+  }
+}
+
+const consumer = (root: string, tarball: string, peers: Array<string>) => {
+  const cwd = mkdtempSync(join(root, "consumer-"))
+  const dependencies = Object.fromEntries(peers.map((name) => [name, installedVersion(name)]))
+
+  writeFileSync(
+    join(cwd, "package.json"),
+    JSON.stringify({
+      name: "smoke",
+      private: true,
+      type: "module",
+      devDependencies: { ...dependencies, "@shikachuu/oxlint-config": `file:${tarball}` },
+    }),
+  )
+  run("pnpm", ["install", "--prefer-offline", "--ignore-workspace"], cwd)
+  writeFileSync(
+    join(cwd, "bad.ts"),
+    'export enum Color {\n  Red = 1,\n}\n\nexport const raw = JSON.parse("1") as number\n',
+  )
+
+  return cwd
 }
 
 const workspace = mkdtempSync(join(tmpdir(), "oxlint-config-smoke-"))
@@ -58,27 +102,22 @@ try {
     JSON.parse(run("pnpm", ["pack", "--json", "--pack-destination", workspace], packageRoot)),
   )
 
-  const dependencies = Object.fromEntries(peers.map((name) => [name, installedVersion(name)]))
+  const full = consumer(workspace, filename, allPeers)
 
-  writeFileSync(
-    join(workspace, "package.json"),
-    JSON.stringify({
-      name: "smoke",
-      private: true,
-      type: "module",
-      devDependencies: { ...dependencies, "@shikachuu/oxlint-config": `file:${filename}` },
-    }),
-  )
-  run("pnpm", ["install", "--prefer-offline", "--ignore-workspace"], workspace)
-  writeFileSync(
-    join(workspace, "bad.ts"),
-    'export enum Color {\n  Red = 1,\n}\n\nexport const raw = JSON.parse("1") as number\n',
-  )
-  run("node", ["--input-type=module", "--eval", 'await import("@shikachuu/oxlint-config/oxfmt")'], workspace)
+  run("node", ["--input-type=module", "--eval", 'await import("@shikachuu/oxlint-config/oxfmt")'], full)
 
   for (const config of presetConfigs) {
-    writeFileSync(join(workspace, "oxlint.config.ts"), `import { defineConfig } from "oxlint"\n\n${config}\n`)
-    lintReport(workspace)
+    expectReport(full, config)
+  }
+
+  const minimal = consumer(workspace, filename, requiredPeers)
+
+  for (const config of presetsWithoutOptionalPeers) {
+    expectReport(minimal, config)
+  }
+
+  for (const { config, message } of missingPeerErrors) {
+    expectConfigError(minimal, config, message)
   }
 } finally {
   rmSync(workspace, { recursive: true, force: true })

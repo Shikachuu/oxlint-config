@@ -1,15 +1,15 @@
 import { legacyClassComponentRules, reactDomRules } from "./jsx-rules.ts"
 import { mergeConfigs, withoutPlugins } from "./merge.ts"
-import { packagePlugin } from "./plugin-path.ts"
+import { peerPlugins } from "./plugin-path.ts"
 import { react } from "./react.ts"
 
 export const reactNative = mergeConfigs(
   withoutPlugins(react, ["jsx-a11y"], (name) => name.startsWith("jsx-a11y/")),
   {
-    jsPlugins: [
-      { name: "react-native", specifier: packagePlugin("@react-native/eslint-plugin") },
-      { name: "expo", specifier: packagePlugin("eslint-plugin-expo") },
-    ],
+    jsPlugins: peerPlugins("react-native", {
+      "react-native": "@react-native/eslint-plugin",
+      expo: "eslint-plugin-expo",
+    }),
     globals: { __DEV__: "readonly" },
     rules: {
       ...Object.fromEntries([...reactDomRules, ...legacyClassComponentRules].map((name) => [name, "off"])),

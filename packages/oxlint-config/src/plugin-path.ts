@@ -4,4 +4,29 @@ import { fileURLToPath } from "node:url"
 export const localPlugin = (name: string) =>
   join(import.meta.dirname, "plugins", name, `index${extname(import.meta.filename)}`)
 
-export const packagePlugin = (specifier: string) => fileURLToPath(import.meta.resolve(specifier))
+const packageList = new Intl.ListFormat("en", { type: "conjunction" })
+
+export const peerPlugins = (entry: string, plugins: Record<string, string>) => {
+  const found: Array<{ name: string; specifier: string }> = []
+  const missing: Array<string> = []
+
+  for (const [name, specifier] of Object.entries(plugins)) {
+    try {
+      found.push({ name, specifier: fileURLToPath(import.meta.resolve(specifier)) })
+    } catch (error) {
+      if (!(error instanceof Error && "code" in error && error.code === "ERR_MODULE_NOT_FOUND")) {
+        throw error
+      }
+
+      missing.push(specifier)
+    }
+  }
+
+  if (missing.length > 0) {
+    throw new Error(
+      `@shikachuu/oxlint-config/${entry} needs ${packageList.format(missing)}. Add ${missing.length === 1 ? "it" : "them"} to your devDependencies.`,
+    )
+  }
+
+  return found
+}
