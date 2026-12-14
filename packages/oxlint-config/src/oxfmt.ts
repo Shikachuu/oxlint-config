@@ -1,8 +1,13 @@
-import type { OxfmtConfig } from "oxfmt"
+import type { OxfmtConfig, SortTailwindcssConfig } from "oxfmt"
 
 import { ignorePatterns } from "./ignore-patterns.ts"
 
-export const formatter: OxfmtConfig & { ignorePatterns: Array<string> } = {
+type Formatter = Omit<OxfmtConfig, "sortTailwindcss"> & {
+  ignorePatterns: Array<string>
+  sortTailwindcss: SortTailwindcssConfig
+}
+
+export const formatter: Formatter = {
   printWidth: 120,
   tabWidth: 2,
   useTabs: false,

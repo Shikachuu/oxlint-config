@@ -40,7 +40,8 @@
     "lint": "oxlint --type-aware --deny-warnings --fix && tsc",
     "check": "oxlint --type-aware --deny-warnings && tsc",
     "test": "vitest run",
-    "build": "tsdown"
+    "build": "tsdown",
+    "generate:docs": "node scripts/rules.ts && node scripts/rulesets.ts"
   },
   "dependencies": {
     "@cloudflare/oxlint-config": "catalog:",
